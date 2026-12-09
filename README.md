@@ -36,6 +36,23 @@ The honest finding: T+b wins only on BDD-like shift. On ACDC and ExDark, raw con
 | `step3_seeds_cell.py` | 3-seed bootstrap + extra metrics (Brier, D-ECE, LaECE, mAP@50:95, mAP@75, risk-coverage, failure analysis). Set `DETECTOR` on line 17 to switch detector |
 | `make_figures.py` | Builds all paper figures (matplotlib) |
 | `build_pdf.py` | Builds the 12-page draft PDF from the paper Markdown (reportlab) |
+| `cell_02_brightness_ece.py` | Sequel diagnosis, Experiment 1: brightness vs ECE (v5 definition), tercile bootstraps, decile tables |
+| `cell_03_glare_confounders.py` | Sequel diagnosis, Experiment 2: glare / bright-spot confounders |
+| `cell_04_global_vs_binned_tb.py` | Sequel diagnosis, Experiment 3: global T+b vs per-tercile T+b, plus the ACDC-fit diagnostic |
+| `cell_05_synth_gap_stats.py` | Sequel diagnosis, Experiment 4: what synthetic night is missing (blur / noise / bloom terciles) |
+| `cell_06_save.py` | Saves all diagnosis outputs into the private Kaggle dataset `ishaqedu/sequel-diagnosis-results` |
+| `cell_07_step2_mixed_fit.py` | Sequel Step 2: mixed real-night fit (150 images/set) + noise-conditioned T+b |
+| `cell_08_step2_save.py` | Saves Step 2 outputs as a new version of the private dataset |
+| `cell_09_step2b_big_fit.py` | Sequel Step 2b: larger mixed fit (300 images/set) + noise, head-to-head vs Step 2 |
+| `cell_10_step2b_save.py` | Saves Step 2b outputs as a new version of the private dataset |
+
+## Sequel paper: diagnosing the real-night gap
+
+The follow-up paper **"The Real-Night Gap: Diagnosing the Failure of Brightness-Conditioned Calibration on ACDC and ExDark"** (same author, submitted to T-ITS) asks why T+b fails on real night. Its diagnosis cells are `cell_02`–`cell_10` above, run in the same Kaggle notebook, in order, after the restore cell.
+
+Headline finding: the failure is dataset-dependent (real vs synthetic night), not brightness-dependent; fitting data, not temperature, is the gap. A mixed real-night fit beats the synthetic-night T+b everywhere but still cannot beat raw confidence on ExDark; only the noise-conditioned fit on the larger mixed set meets the success criterion, and only for fine-tuned YOLOv10m. The diagnosis itself is the contribution.
+
+The diagnosis outputs (CSVs, JSONs, figures) live in the private Kaggle dataset `ishaqedu/sequel-diagnosis-results` (23 files, available on request). Cell 01 (the restore cell) is intentionally not in this repo: it handles Kaggle API credentials.
 
 Each `step3_*_cell.py` is one Kaggle notebook cell: self-contained, run one at a time, in order.
 
